@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/api/leads",
+      "destination": "https://YOUR-SERVICE.up.railway.app/api/leads"
+    }
+  ]
+}
