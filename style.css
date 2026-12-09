@@ -1,0 +1,139 @@
+* { box-sizing: border-box; }
+:root { color-scheme: dark; }
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 50% 36%, #3b1013, #171316 54%, #101113 88%);
+  color: #fff7f4;
+  font: 16px/1.35 system-ui, sans-serif;
+}
+.poster {
+  position: relative; isolation: isolate; overflow: clip; container-type: size;
+  width: min(100%, 62vh); width: min(100%, 62dvh); height: 100vh; height: 100dvh;
+  margin: auto;
+  background: #141416;
+  box-shadow: 0 0 70px #080708a0;
+}
+.filters { position: absolute; }
+.eyebrow {
+  position: absolute; z-index: 2; top: 4.2%; left: 4%; right: 4%; margin: 0;
+  color: #fff9f6; text-align: center; text-transform: uppercase;
+  font-size: min(6.3cqw, 3.25cqh); font-weight: 850; line-height: 1.14; letter-spacing: .015em;
+  text-shadow: 0 2px 6px #180708;
+}
+.portrait {
+  position: absolute; inset: 5.5% 0 15%; overflow: hidden;
+  background: radial-gradient(ellipse at 61% 52%, #cb1612 0, #850909 33%, #3b090a 60%, #141416 84%);
+}
+.smoke {
+  position: absolute; inset: 2% -2% 2%;
+  filter: url(#smoke); opacity: .63;
+  mask-image: radial-gradient(ellipse at 51% 49%, #000 32%, transparent 76%);
+}
+.portrait img {
+  position: absolute; top: 10%; left: 2%; width: 96%; height: 85%;
+  object-fit: cover; object-position: center top;
+  filter: brightness(.91) saturate(.87) drop-shadow(0 6px 12px #2503038c);
+}
+.portrait::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, #141416 0%, transparent 14% 70%, #141416 99%);
+}
+h1 {
+  position: absolute; z-index: 1; bottom: 19.8%; left: 2%; right: 2%; margin: 0;
+  transform: rotate(-7deg); text-align: center;
+  font-size: min(15.1cqw, 7.45cqh); line-height: .87; letter-spacing: -.066em; font-weight: 950;
+  text-transform: uppercase; color: #d52721;
+  text-shadow: 0 .045em #6b110f, 0 .087em #3d0c0b, .045em .13em .16em #0d0707;
+}
+h1 span { display: block; }
+.contact {
+  position: absolute; z-index: 2; bottom: 4.2%; left: 4%; right: 4%;
+  display: grid; place-items: center; min-height: max(42px, 9.5cqh);
+  padding: .85em .65em .55em;
+  color: #fff8f4; background: linear-gradient(110deg, #c93835 0%, #b80808 66%, #900606);
+  border: 1px solid #e24c464c; border-radius: 12px 12px 16px 16px;
+  box-shadow: 0 3px #630606, inset 0 1px #ff8a7548;
+  font-size: min(4.05cqw, 2.3cqh); font-weight: 750; letter-spacing: .11em;
+  line-height: 1.12; text-transform: uppercase; text-decoration: none;
+}
+.contact span {
+  position: absolute; top: 0; left: 50%; min-width: 29%; padding: .63em 1em;
+  transform: translate(-50%,-55%) rotate(-7deg);
+  border-radius: 3px; background: #fff8f5; color: #1b1414;
+  box-shadow: 0 3px 10px #3700008c;
+  text-align: center; font-size: .73em; letter-spacing: .06em;
+}
+.contact:hover { filter: brightness(1.16); }
+.contact:focus-visible { outline: 2px solid #fff9f4; outline-offset: 4px; }
+@media (orientation: portrait) {
+  .poster { width: min(100%, 78dvh); }
+}
+
+@media (min-width: 650px) and (orientation: portrait) {
+  .poster {
+    width: min(100%, 83dvh);
+    border-inline: 1px solid #6c272a55;
+  }
+  .portrait img {
+    width: 85%;
+    left: 7.5%;
+    object-position: center 5%;
+  }
+  .contact { left: 10%; right: 10%; }
+}
+
+@media (min-width: 700px) and (orientation: landscape) {
+  .poster {
+    width: min(100%, 1800px);
+    background:
+      radial-gradient(ellipse 42% 71% at 75% 51%, #a71111 0, #650e10 41%, transparent 92%),
+      radial-gradient(ellipse at 68% 47%, #3b1013, #171316 56%, #121214 90%);
+    box-shadow: none;
+  }
+  .eyebrow {
+    top: 17%;
+    left: 7%;
+    right: 56%;
+    text-align: left;
+    font-size: min(2.4cqw, 4.7cqh);
+    letter-spacing: .045em;
+  }
+  .portrait {
+    inset: 0 0 0 40%;
+    overflow: visible;
+    background: none;
+  }
+  .portrait::after { content: none; }
+  .smoke {
+    inset: -18% -16% -16% -20%;
+    mask-image: radial-gradient(ellipse at 58% 47%, #000 19%, #000c 42%, transparent 71%);
+  }
+  .portrait img {
+    top: auto;
+    bottom: 0;
+    left: 3%;
+    width: 94%;
+    height: 97%;
+    object-fit: contain;
+    object-position: center bottom;
+    mask-image: linear-gradient(#000 0 86%, #000c 93%, transparent 100%);
+  }
+  h1 {
+    top: 48%;
+    bottom: auto;
+    left: 7%;
+    right: 53.5%;
+    transform: translateY(-50%) rotate(-7deg);
+    text-align: left;
+    font-size: min(7.05cqw, 14cqh);
+  }
+  .contact {
+    left: 7%;
+    right: auto;
+    bottom: 13%;
+    width: min(35%, 450px);
+    min-height: max(45px, 9.5cqh);
+    font-size: clamp(.72rem, min(1.38cqw, 2.6cqh), 1.15rem);
+  }
+  .contact span { min-width: 0; padding-inline: 1.6em; }
+}
